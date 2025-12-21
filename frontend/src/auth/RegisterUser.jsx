@@ -2,7 +2,7 @@ import React from 'react';
 import axios from 'axios';
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { API_BASE_URL } from '../../config';
+import { API_BASE_URL } from '../config';
 
 const RegisterUser = ({ login }) => {
   const [error, setError] = useState(null);
