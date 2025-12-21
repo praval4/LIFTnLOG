@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
+import { API_BASE_URL } from '../../config';
 
 const WeightForm = ({ isAuthenticated }) => {
   const navigate = useNavigate();
@@ -23,7 +24,7 @@ const WeightForm = ({ isAuthenticated }) => {
     const date = event.target.date.value;
     try {
       setError(''); // Clear previous errors
-      const response = await axios.post('http://localhost:3001/api/add-weight', { weight, date },
+      const response = await axios.post(`${API_BASE_URL}/api/add-weight`, { weight, date },
         { withCredentials: true }
       );
       navigate('/weight');

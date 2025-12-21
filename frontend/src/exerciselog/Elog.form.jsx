@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link, useParams } from 'react-router-dom';
 import axios from 'axios';
+import { API_BASE_URL } from '../../config';
 
 const ElogForm = () => {
   const navigate = useNavigate();
@@ -23,7 +24,7 @@ const ElogForm = () => {
     const date = event.target.date.value;
     try {
       setError(''); // Clear previous errors
-      await axios.post(`http://localhost:3001/api/create/elog/${setId}`, { weight, reps, date },
+      await axios.post(`${API_BASE_URL}/api/create/elog/${setId}`, { weight, reps, date },
         { withCredentials: true }
       );
       navigate(`/plans/${planId}/workouts/${workoutId}/exercises/${exerciseId}/sets/${setId}/logs`);

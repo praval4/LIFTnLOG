@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import axios from 'axios';
 import ExerciseCard from './ExerciseCard';
+import { API_BASE_URL } from '../../config';
 
 const ExercisePage = () => {
   const [exercises, setExercises] = useState([]);
@@ -11,7 +12,7 @@ const ExercisePage = () => {
   useEffect(() => {
     const fetchExercises = async () => {
       try {
-        const res = await axios.get(`http://localhost:3001/api/get/exercises/${workoutId}`, {
+        const res = await axios.get(`${API_BASE_URL}/api/get/exercises/${workoutId}`, {
           withCredentials: true,
         });
         setExercises(res.data);
@@ -26,7 +27,7 @@ const ExercisePage = () => {
 
   const handleDelete = async (exerciseId) => {
     try {
-      await axios.delete(`http://localhost:3001/api/delete/exercise/${exerciseId}`,
+      await axios.delete(`${API_BASE_URL}/api/delete/exercise/${exerciseId}`,
         { withCredentials: true }
       );
       setExercises(exercises.filter((ex) => ex._id !== exerciseId));
@@ -40,7 +41,7 @@ const ExercisePage = () => {
     try {
       if (!window.confirm("Are you sure you want to delete ALL exercises in this workout?")) return;
 
-      await axios.delete(`http://localhost:3001/api/delete/exercises/${workoutId}`,
+      await axios.delete(`${API_BASE_URL}/api/delete/exercises/${workoutId}`,
         { withCredentials: true }
       );
       setExercises([]);

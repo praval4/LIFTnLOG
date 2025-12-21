@@ -2,6 +2,7 @@ import React from 'react';
 import axios from 'axios';
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { API_BASE_URL } from '../../config';
 
 const RegisterUser = ({ login }) => {
   const [error, setError] = useState(null);
@@ -14,7 +15,7 @@ const RegisterUser = ({ login }) => {
     setLoading(true);
     try {
       const response = await axios.post(
-        'http://localhost:3001/api/signup',
+        `${API_BASE_URL}/api/signup`,
         {
           username: event.target.username.value,
           email: event.target.email.value,

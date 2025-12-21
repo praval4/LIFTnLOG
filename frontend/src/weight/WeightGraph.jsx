@@ -11,6 +11,7 @@ import { Line } from "react-chartjs-2";
 import { useState, useEffect } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
+import { API_BASE_URL } from "../../config";
 
 ChartJS.register(
   CategoryScale,
@@ -27,7 +28,7 @@ export default function WeightGraph() {
   useEffect(() => {
     const fetchWeights = async () => {
       try {
-        const res = await axios.get("http://localhost:3001/api/get-weight", {
+        const res = await axios.get(`${API_BASE_URL}/api/get-weight`, {
           withCredentials: true,
         });
         setWeights(res.data);

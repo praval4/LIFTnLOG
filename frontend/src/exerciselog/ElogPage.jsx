@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import ElogCard from './ElogCard';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../../config';
 
 const ElogPage = () => {
   const [elogs, setElogs] = useState([]);
@@ -12,7 +13,7 @@ const ElogPage = () => {
   useEffect(() => {
     const fetchElogs = async () => {
       try {
-        const res = await axios.get(`http://localhost:3001/api/get/elog/${setId}`, {
+        const res = await axios.get(`${API_BASE_URL}/api/get/elog/${setId}`, {
           withCredentials: true,
         });
         setElogs(res.data);
@@ -27,7 +28,7 @@ const ElogPage = () => {
   const handleDeleteAllElogs = async () => {
     if (!window.confirm("Are you sure you want to delete ALL logs for this set?")) return;
     try {
-      await axios.delete(`http://localhost:3001/api/delete/deleteAll/elog/${setId}`,
+      await axios.delete(`${API_BASE_URL}/api/delete/deleteAll/elog/${setId}`,
         {
           withCredentials: true,
         }
@@ -41,7 +42,7 @@ const ElogPage = () => {
 
   const handleDelete = async (elogId) => {
     try {
-      await axios.delete(`http://localhost:3001/api/delete/elog/${elogId}`,
+      await axios.delete(`${API_BASE_URL}/api/delete/elog/${elogId}`,
         {
           withCredentials: true,
         }

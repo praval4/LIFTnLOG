@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link, useParams } from 'react-router-dom';
 import axios from 'axios';
+import { API_BASE_URL } from '../../config';
 
 const SetsForm = () => {
   const navigate = useNavigate();
@@ -12,7 +13,7 @@ const SetsForm = () => {
     event.preventDefault();
     try {
       setError('');
-      await axios.post(`http://localhost:3001/api/create/set/${exerciseId}`, { name },
+      await axios.post(`${API_BASE_URL}/api/create/set/${exerciseId}`, { name },
         { withCredentials: true }
       );
       navigate(`/plans/${planId}/workouts/${workoutId}/exercises/${exerciseId}/sets`);

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { API_BASE_URL } from '../config';
 
 const NavBar = ({ isAuthenticated, logout }) => {
   const [isLoggingOut, setIsLoggingOut] = useState(false);
@@ -15,7 +16,7 @@ const NavBar = ({ isAuthenticated, logout }) => {
     setIsLoggingOut(true);
     setTimeout(async () => {
       try {
-        await axios.post('http://localhost:3001/api/logout', {},
+        await axios.post(`${API_BASE_URL}/api/logout`, {},
           { withCredentials: true })
           .catch(() => null);
       } catch (e) { }

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import WeightCard from './WeightCard';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../../config';
 
 const WeightPage = () => {
   const [weights, setWeights] = useState([]);
@@ -11,7 +12,7 @@ const WeightPage = () => {
   useEffect(() => {
     const fetchWeights = async () => {
       try {
-        const res = await axios.get("http://localhost:3001/api/get-weight", {
+        const res = await axios.get(`${API_BASE_URL}/api/get-weight`, {
           withCredentials: true,
         });
         setWeights(res.data);
@@ -26,7 +27,7 @@ const WeightPage = () => {
 
   const handleDeleteAllWeights = async () => {
     try {
-      await axios.delete('http://localhost:3001/api/delete-all-weight',
+      await axios.delete(`${API_BASE_URL}/api/delete-all-weight`,
         {
           withCredentials: true,
         }
@@ -40,7 +41,7 @@ const WeightPage = () => {
 
   const handleDelete = async (weightId) => {
     try {
-      await axios.delete(`http://localhost:3001/api/delete-weight/${weightId}`,
+      await axios.delete(`${API_BASE_URL}/api/delete-weight/${weightId}`,
         {
           withCredentials: true,
         }

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import axios from 'axios';
 import SetsCard from './SetsCard';
+import { API_BASE_URL } from '../../config';
 
 const SetsPage = () => {
   const [sets, setSets] = useState([]);
@@ -10,7 +11,7 @@ const SetsPage = () => {
   useEffect(() => {
     const fetchSets = async () => {
       try {
-        const res = await axios.get(`http://localhost:3001/api/get/set/${exerciseId}`, {
+        const res = await axios.get(`${API_BASE_URL}/api/get/set/${exerciseId}`, {
           withCredentials: true,
         });
         setSets(res.data);
@@ -24,7 +25,7 @@ const SetsPage = () => {
 
   const handleDelete = async (setId) => {
     try {
-      await axios.delete(`http://localhost:3001/api/delete/set/${setId}`,
+      await axios.delete(`${API_BASE_URL}/api/delete/set/${setId}`,
         { withCredentials: true }
       );
       setSets(sets.filter((s) => s._id !== setId));
@@ -36,7 +37,7 @@ const SetsPage = () => {
   const handleDeleteAll = async () => {
     if (!window.confirm("Are you sure you want to delete ALL sets in this exercise?")) return;
     try {
-      await axios.delete(`http://localhost:3001/api/delete/deleteAll/set/${exerciseId}`,
+      await axios.delete(`${API_BASE_URL}/api/delete/deleteAll/set/${exerciseId}`,
         { withCredentials: true }
       );
       setSets([]);

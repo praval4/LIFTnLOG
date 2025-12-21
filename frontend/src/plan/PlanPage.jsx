@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import PlanCard from './PlanCard';
+import { API_BASE_URL } from '../config';
 
 const PlanPage = () => {
   const [plans, setPlans] = useState([]);
@@ -10,7 +11,7 @@ const PlanPage = () => {
   useEffect(() => {
     const fetchPlans = async () => {
       try {
-        const res = await axios.get("http://localhost:3001/api/fetch/plan", {
+        const res = await axios.get(`${API_BASE_URL}/api/fetch/plan`, {
           withCredentials: true,
         });
         setPlans(res.data);
@@ -27,7 +28,7 @@ const PlanPage = () => {
     try {
       if (!window.confirm("Are you sure you want to delete ALL plans? This cannot be undone.")) return;
 
-      await axios.delete('http://localhost:3001/api/delete/all',
+      await axios.delete(`${API_BASE_URL}/api/delete/all`,
         { withCredentials: true }
       );
       setPlans([]);
@@ -39,7 +40,7 @@ const PlanPage = () => {
 
   const handleDelete = async (planId) => {
     try {
-      await axios.delete(`http://localhost:3001/api/delete/plan/${planId}`,
+      await axios.delete(`${API_BASE_URL}/api/delete/plan/${planId}`,
         { withCredentials: true }
       );
       setPlans(plans.filter((plan) => plan._id !== planId));

@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
+import { API_BASE_URL } from '../config';
 
 const PlanForm = ({ isAuthenticated }) => {
   const navigate = useNavigate();
@@ -12,7 +13,7 @@ const PlanForm = ({ isAuthenticated }) => {
     event.preventDefault();
     try {
       setError('');
-      await axios.post('http://localhost:3001/api/create/plan', { name },
+      await axios.post(`${API_BASE_URL}/api/create/plan`, { name },
         { withCredentials: true }
       );
       navigate('/plans');

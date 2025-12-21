@@ -14,7 +14,7 @@ const setRoutes = require('./routes/set.routes');
 
 // Middleware
 app.use(cors({
-  origin: "http://localhost:5173",
+  origin: ["http://localhost:5173", "https://liftnlog.netlify.app"],
   credentials: true,
 }));
 
