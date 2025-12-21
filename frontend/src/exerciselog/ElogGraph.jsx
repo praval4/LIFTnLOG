@@ -11,7 +11,7 @@ import { Line } from "react-chartjs-2";
 import { useState, useEffect } from "react";
 import axios from "axios";
 import { Link, useParams } from "react-router-dom";
-import { API_BASE_URL } from "../../config";
+import { API_BASE_URL } from "../config";
 
 ChartJS.register(
   CategoryScale,

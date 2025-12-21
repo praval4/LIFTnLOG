@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import axios from 'axios';
-import { API_BASE_URL } from '../../config';
+import { API_BASE_URL } from '../config';
 
 const WorkoutForm = () => {
   const navigate = useNavigate();

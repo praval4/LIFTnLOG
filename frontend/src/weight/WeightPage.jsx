@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import WeightCard from './WeightCard';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
-import { API_BASE_URL } from '../../config';
+import { API_BASE_URL } from '../config';
 
 const WeightPage = () => {
   const [weights, setWeights] = useState([]);

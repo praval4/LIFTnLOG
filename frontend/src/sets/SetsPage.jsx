@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import axios from 'axios';
 import SetsCard from './SetsCard';
-import { API_BASE_URL } from '../../config';
+import { API_BASE_URL } from '../config';
 
 const SetsPage = () => {
   const [sets, setSets] = useState([]);

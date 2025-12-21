@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import axios from 'axios';
 import ExerciseCard from './ExerciseCard';
-import { API_BASE_URL } from '../../config';
+import { API_BASE_URL } from '../config';
 
 const ExercisePage = () => {
   const [exercises, setExercises] = useState([]);
