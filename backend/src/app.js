@@ -18,9 +18,13 @@ app.use((req, res, next) => {
   next();
 });
 app.use(cors({
-  origin: ["http://localhost:5173", "https://liftnlog.netlify.app"],
+  origin: [
+    "http://localhost:5173",
+    "https://liftnlog.netlify.app"
+  ],
   credentials: true,
 }));
+
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
