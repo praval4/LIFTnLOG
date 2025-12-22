@@ -13,6 +13,10 @@ const elogRoutes = require('./routes/elog.routes');
 const setRoutes = require('./routes/set.routes');
 
 // Middleware
+app.use((req, res, next) => {
+  console.log(`Incoming request: ${req.method} ${req.url} from origin: ${req.headers.origin}`);
+  next();
+});
 app.use(cors({
   origin: ["http://localhost:5173", "https://liftnlog.netlify.app"],
   credentials: true,
