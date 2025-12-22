@@ -30,6 +30,8 @@ async function signup(req, res) {
     res.cookie("token", token, {
       httpOnly: true,
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+      sameSite: "None",
+      secure: true,
     });
 
     res.status(201).json({
@@ -69,6 +71,8 @@ async function login(req, res) {
     res.cookie("token", token, {
       httpOnly: true,
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+      sameSite: "None",
+      secure: true,
     });
 
     res.status(200).json({
@@ -89,8 +93,8 @@ async function logout(req, res) {
   try {
     res.clearCookie("token", {
       httpOnly: true,
-      sameSite: "lax",
-      secure: false,
+      sameSite: "None",
+      secure: true,
       path: "/",
     });
     res.status(200).json({ message: "Logout successful" });
